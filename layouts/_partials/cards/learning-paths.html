@@ -59,7 +59,7 @@
               <span class="path-progress"></span>
             </summary>
             <div class="learning-path__body">
-              {{- with $course.Params.summary }}
+              {{- with $course.RawSummary }}
               <p class="book-card__summary">{{ . }}</p>
               {{- end }}
               {{- with $lessons }}
