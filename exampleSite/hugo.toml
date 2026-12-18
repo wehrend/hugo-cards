@@ -48,7 +48,8 @@ disablePathToLower = true
   weight = 20
 
 [params]
-  BookTheme = 'light'
+  BookTheme = 'auto'
+  BookThemeToggle = true
   BookToC = true
   # Section rendered as the left-hand menu
   BookSection = 'pages'

@@ -88,7 +88,7 @@
 
 // compact course card
 .learning-path__course {
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--gray-200);
   border-radius: 12px;
 
   > summary {

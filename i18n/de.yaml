@@ -23,3 +23,15 @@
 
 - id: learningPathDone
   translation: Erledigt
+
+- id: themeAuto
+  translation: Automatisch
+
+- id: themeLight
+  translation: Hell
+
+- id: themeDark
+  translation: Dunkel
+
+- id: themeToggle
+  translation: Farbschema wechseln

@@ -23,3 +23,15 @@
 
 - id: learningPathDone
   translation: Done
+
+- id: themeAuto
+  translation: Auto
+
+- id: themeLight
+  translation: Light
+
+- id: themeDark
+  translation: Dark
+
+- id: themeToggle
+  translation: Change colour scheme

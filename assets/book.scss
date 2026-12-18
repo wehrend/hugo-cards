@@ -11,10 +11,38 @@
 @import "shortcodes";
 @import "learning-paths";
 
+@import "dark-mode";
+
 // Custom defined styles, theme mixins also placed there
 @import "custom";
 
 // Select theme mixing based on site parameter
+{{- $theme := default "light" .Site.Params.BookTheme }}
 :root {
-  @include theme-{{ default "light" .Site.Params.BookTheme }};
+  @include theme-{{ $theme }};
 }
+
+{{- if hasSuffix $theme "auto" }}
+{{- $base := strings.TrimSuffix "auto" $theme }}
+// Theme switch (params.BookThemeToggle): data-theme on <html> wins over the system setting
+:root[data-theme="light"] {
+  @include theme-{{ $base }}light;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  @include theme-{{ $base }}dark;
+  color-scheme: dark;
+  @include dark-extras;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    @include dark-extras;
+  }
+}
+{{- else if hasSuffix $theme "dark" }}
+:root {
+  color-scheme: dark;
+  @include dark-extras;
+}
+{{- end }}

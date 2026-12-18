@@ -1,0 +1,10 @@
+{{/* Apply the stored theme choice as early as possible, so the page does not flash light.
+     Without a stored choice data-theme stays empty and the page follows the system. */}}
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
