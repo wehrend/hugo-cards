@@ -151,6 +151,12 @@ disableKinds = ['taxonomy', 'taxonomyTerm']
   # Theme 'auto' switches between dark and light modes based on browser/os preferences. With plugins/themes added there are more themes.
   BookTheme = 'light'
 
+  # (Optional, default false) Shows a switch Auto / Light / Dark in the menu below the language selector.
+  # Only with an 'auto' theme (e.g. 'auto', 'catppuccin-auto'). The choice is stored in the browser.
+  # In dark mode, content images (except jpg/webp photos) get a light background, so diagrams drawn
+  # for a light page stay readable; AsciiDoc code highlighted by Rouge with inline styles is inverted.
+  BookThemeToggle = false
+
   # (Optional, default true) Controls table of contents visibility on right side of pages.
   # Start and end levels can be controlled with markup.tableOfContents setting.
   # You can also specify this parameter per page in front matter.

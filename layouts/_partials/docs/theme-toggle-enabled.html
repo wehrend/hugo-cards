@@ -1,0 +1,2 @@
+{{- /* true if the theme switch should be shown: params.BookThemeToggle and an "...auto" BookTheme */ -}}
+{{- return (and site.Params.BookThemeToggle (hasSuffix (default "light" site.Params.BookTheme) "auto")) -}}

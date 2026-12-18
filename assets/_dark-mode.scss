@@ -1,0 +1,90 @@
+// Dark mode extras and the theme switch.
+//
+// The colour variables come from the theme mixins (theme-light, theme-dark, ...).
+// What they cannot reach is collected in the mixin `dark-extras`:
+//  - images in the content are usually drawn for a light background (black lines,
+//    often transparent). In dark mode they get a light "paper" background instead
+//    of having to edit every SVG. Photos (jpg/jpeg/webp) are left alone.
+//  - code highlighted by Rouge with inline styles (AsciiDoc, rouge-css = "style")
+//    carries light colours in every token; it is inverted as a whole, and
+//    hue-rotate(180deg) keeps the colour hues.
+//  - cards and similar elements with fixed dark borders and shadows.
+//
+// book.scss applies `dark-extras` for dark themes, for BookTheme = "...auto" when the
+// system is dark, and for the theme switch (data-theme="dark" on <html>).
+
+// Rouge code blocks: no white token boxes, no borders inside the line number table.
+.markdown pre.rouge.highlight {
+  code, table, tbody, tr, td, pre {
+    border: 0;
+    margin: 0;
+    background: transparent;
+  }
+  span {
+    background-color: transparent !important;
+  }
+  td.linenos {
+    padding-right: 1em;
+    user-select: none;
+  }
+  td, pre {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@mixin dark-extras {
+  .markdown img:not([src$=".jpg"]):not([src$=".jpeg"]):not([src$=".JPG"]):not([src$=".webp"]) {
+    background: #f4f4f2;
+    padding: 0.5rem;
+    border-radius: 6px;
+    box-sizing: content-box;
+  }
+
+  .markdown pre.rouge.highlight {
+    background-color: #ccd1d8 !important; // inverted to a dark blue-grey
+    filter: invert(1) hue-rotate(180deg);
+    * {
+      background-color: transparent !important;
+    }
+  }
+
+  .book-card {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  .book-card:hover {
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+  }
+}
+
+// Theme switch in the menu (partial docs/theme-toggle, params.BookThemeToggle)
+.book-theme-toggle {
+  margin-bottom: 1rem;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: start;
+  }
+  svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+  }
+  .theme-icon {
+    display: none;
+  }
+}
+:root:not([data-theme]) .book-theme-toggle .theme-icon-auto,
+:root[data-theme="light"] .book-theme-toggle .theme-icon-light,
+:root[data-theme="dark"] .book-theme-toggle .theme-icon-dark {
+  display: inline;
+}
